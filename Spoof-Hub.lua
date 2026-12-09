@@ -1,3 +1,20 @@
+-- 1) pega a função queue_on_teleport do executor (cada um usa um nome)
+local queueteleport = (type(queue_on_teleport) == "function" and queue_on_teleport)
+    or (syn and syn.queue_on_teleport)
+    or (fluxus and fluxus.queue_on_teleport)
+
+-- 2) liga/desliga o auto execute
+local KeepInfYield = true
+
+-- 3) ao teleportar, agenda o script para rodar no próximo servidor/mapa
+local TeleportCheck = false
+game:GetService("Players").LocalPlayer.OnTeleport:Connect(function(State)
+	if KeepInfYield and (not TeleportCheck) and queueteleport then
+		TeleportCheck = true
+		queueteleport("loadstring(game:HttpGet('https://raw.githubusercontent.com/SpooferedGuy/Universal/main/Spoof-Hub.lua'))()")
+	end
+end)
+
 local Build = loadstring(game:HttpGet("https://raw.githubusercontent.com/SpooferedGuy/UI-Library-Spoof/main/Ui-Library.lua"))()
 local UI = Build({
     Title = "Spoof Hub, by SpooferedGuy",
