@@ -13,7 +13,7 @@ local queueteleport = (type(queue_on_teleport) == "function" and queue_on_telepo
 
 local AUTO_EXECUTE_URL = "https://raw.githubusercontent.com/SpooferedGuy/Universal/main/Spoof-Hub.lua"
 
-local KeepAutoExecute = false
+local KeepAutoExecute = true
 local TeleportCheck = false
 
 game:GetService("Players").LocalPlayer.OnTeleport:Connect(function(State)
@@ -22,11 +22,15 @@ game:GetService("Players").LocalPlayer.OnTeleport:Connect(function(State)
     pcall(queueteleport, "loadstring(game:HttpGet('" .. AUTO_EXECUTE_URL .. "'))()")
 end)
 
+-- Localiza a página da aba Settings (a que tem o TextBox de nome de config)
 local SettingsPage
+local Container = UI.Main:FindFirstChildWhichIsA("Frame") -- pode não ser o Container direto
+-- procura o Container real: Frame filho do Main que contém ScrollingFrames de abas
 for _, child in ipairs(UI.Main:GetChildren()) do
     if child:IsA("Frame") then
         for _, sub in ipairs(child:GetChildren()) do
             if sub:IsA("ScrollingFrame") then
+                -- achou o Container
                 for _, page in ipairs(child:GetChildren()) do
                     if page:IsA("ScrollingFrame") then
                         local box = page:FindFirstChildWhichIsA("TextBox", true)
@@ -43,6 +47,7 @@ for _, child in ipairs(UI.Main:GetChildren()) do
 end
 
 if SettingsPage then
+    -- Constrói o toggle manualmente no mesmo estilo da library
     local TweenService = game:GetService("TweenService")
     local THEME = {
         Secondary = Color3.fromRGB(35, 35, 42),
@@ -53,7 +58,7 @@ if SettingsPage then
     local FONT     = Enum.Font.GothamMedium
     local FONTBOLD = Enum.Font.GothamBold
 
-    local state = false
+    local state = true
     local frame = Instance.new("Frame")
     frame.Size = UDim2.new(1, 0, 0, 45)
     frame.BackgroundColor3 = THEME.Secondary
@@ -84,7 +89,7 @@ if SettingsPage then
     local switch = Instance.new("TextButton")
     switch.Size = UDim2.fromOffset(60, 30)
     switch.Position = UDim2.new(1, -60, 0.5, -15)
-    switch.BackgroundColor3 = THEME.Tertiary
+    switch.BackgroundColor3 = THEME.Accent
     switch.BorderSizePixel = 0
     switch.Text = ""
     switch.AutoButtonColor = false
@@ -96,7 +101,7 @@ if SettingsPage then
 
     local knob = Instance.new("Frame")
     knob.Size = UDim2.fromOffset(21, 21)
-    knob.Position = UDim2.fromOffset(5, 5)
+    knob.Position = UDim2.new(1, -25, 0.5, -10)
     knob.BackgroundColor3 = Color3.new(1, 1, 1)
     knob.BorderSizePixel = 0
     knob.Parent = switch
